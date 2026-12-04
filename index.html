@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agile Cybercrime Evidence Analysis | Research Demo</title>
+<style>
+:root{--bg:#0b1220;--panel:#111c30;--panel2:#17243a;--line:#263752;--text:#eaf1fb;--muted:#9fb0c8;--cyan:#58d6e7;--blue:#6e9cff;--red:#ff7777;--amber:#ffc66d;--green:#67d7a2}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#08101d,#101d32 55%,#0b1220);color:var(--text);font:15px/1.5 system-ui,Segoe UI,Arial}
+header{padding:30px max(22px,calc((100% - 1180px)/2));border-bottom:1px solid var(--line);background:#0b1424cc}
+.kicker{color:var(--cyan);font-size:12px;letter-spacing:2px;font-weight:800}.wrap{max-width:1180px;margin:auto;padding:24px 20px}
+h1{font-size:clamp(27px,4vw,42px);line-height:1.12;margin:9px 0}h2{font-size:19px;margin:0 0 14px}p{color:var(--muted);margin:7px 0}
+.pill{display:inline-block;border:1px solid #36506e;color:#b9d8ef;border-radius:20px;padding:4px 10px;font-size:12px;margin:4px 5px 0 0}
+.notice{border:1px solid #66502b;background:#2b2418;color:#ffdfaa;border-radius:12px;padding:13px 15px;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:15px}.card{background:linear-gradient(160deg,#142239,#101a2c);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 12px 28px #0002}.span8{grid-column:span 8}.span4{grid-column:span 4}.span12{grid-column:span 12}.span6{grid-column:span 6}
+button,.filebtn{background:linear-gradient(90deg,#167f9a,#376ac2);border:0;color:white;padding:10px 15px;border-radius:9px;font-weight:700;cursor:pointer;margin:5px 6px 5px 0}button.secondary{background:#243650;border:1px solid #3a5270}button:disabled{opacity:.4;cursor:not-allowed}
+input[type=file]{max-width:100%;color:var(--muted)}.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0 18px}.step{padding:11px;border:1px solid var(--line);border-radius:11px;background:#101b2d;color:var(--muted);font-size:12px}.step b{display:block;color:var(--cyan);font-size:13px;margin-bottom:4px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{background:#0d1728;border:1px solid var(--line);padding:13px;border-radius:12px}.stat strong{display:block;font-size:25px}.stat small{color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:#9fc8e6}td{color:#d8e4f2}.tablewrap{overflow:auto;max-height:360px}
+.high{color:var(--red);font-weight:800}.medium{color:var(--amber);font-weight:800}.low{color:var(--green);font-weight:800}
+pre{white-space:pre-wrap;background:#091321;border:1px solid var(--line);border-radius:10px;padding:13px;color:#cfe1f5;overflow:auto}
+footer{color:#7f91aa;text-align:center;padding:25px;font-size:12px}
+a{color:#73d9ed}.muted{font-size:12px;color:var(--muted)}.hidden{display:none}
+@media(max-width:760px){.span8,.span4,.span6{grid-column:span 12}.steps{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="kicker">SOA ITER · RESEARCH METHODOLOGY PROJECT</div>
+<h1>Agile Proactive Cybercrime<br>Evidence Analysis</h1>
+<p>Interactive network-traffic triage and forensic reporting prototype</p>
+<span class="pill">UNSW-NB15 compatible CSV</span><span class="pill">Explainable rule-based baseline</span><span class="pill">Five-phase workflow</span></header>
+<main class="wrap">
+<div class="notice"><b>Research honesty note:</b> This is a student-built demonstration prototype. It uses transparent heuristic rules for a live walkthrough; it does not run T5, BLOOM or GPT-Neo and does not reproduce the published paper's reported accuracy figures. Findings are triage indicators, not legal conclusions.</div>
+<div class="grid">
+<section class="card span8">
+<h2>1. Load network traffic</h2>
+<p>Upload a CSV file containing network-flow records. The demo recognises common UNSW-NB15 columns such as <code>dur</code>, <code>proto</code>, <code>service</code>, <code>spkts</code>, <code>dpkts</code>, <code>sbytes</code>, <code>dbytes</code>, <code>rate</code>, <code>sttl</code>, <code>dttl</code>, <code>ct_srv_src</code> and <code>label</code>.</p>
+<input id="csvFile" type="file" accept=".csv,text/csv">
+<div><button onclick="loadSample()">Load sample records</button><button class="secondary" onclick="document.getElementById('csvFile').click()">Choose CSV</button><button class="secondary" onclick="resetApp()">Reset</button></div>
+<p class="muted" id="fileInfo">No file loaded. Start with the sample records to test the workflow.</p>
+</section>
+<section class="card span4">
+<h2>2. Run the workflow</h2>
+<p>Process the loaded records through the five demonstration phases.</p>
+<button id="runBtn" onclick="runAnalysis()" disabled>Run forensic analysis</button>
+<button class="secondary" id="reportBtn" onclick="downloadReport()" disabled>Download report</button>
+<p class="muted">All processing happens locally in this browser. Your CSV is not uploaded to a server.</p>
+</section>
+<section class="card span12">
+<h2>Five-phase Agile workflow</h2>
+<div class="steps">
+<div class="step"><b>01 · Triage</b>Inspect traffic features and flag suspicious patterns</div>
+<div class="step"><b>02 · Evidence</b>Extract records and preserve their source row</div>
+<div class="step"><b>03 · Advice</b>Generate recommendations from observed indicators</div>
+<div class="step"><b>04 · Validate</b>Check whether findings have supporting fields</div>
+<div class="step"><b>05 · Report</b>Prepare a structured summary for review</div>
+</div>
+<div class="stats">
+<div class="stat"><strong id="total">0</strong><small>Records loaded</small></div>
+<div class="stat"><strong id="flagged">0</strong><small>Flagged for review</small></div>
+<div class="stat"><strong id="highrisk">0</strong><small>High-risk indicators</small></div>
+<div class="stat"><strong id="rate">0%</strong><small>Flagged share</small></div>
+</div>
+</section>
+<section class="card span12">
+<h2>3. Forensic analysis results</h2>
+<p id="resultIntro">Run the analysis to see record-level results, evidence and recommendations.</p>
+<div class="tablewrap"><table><thead><tr><th>Source row</th><th>Protocol</th><th>Service</th><th>Risk score</th><th>Priority</th><th>Observed indicators</th></tr></thead><tbody id="results"><tr><td colspan="6">No analysis yet.</td></tr></tbody></table></div>
+</section>
+<section class="card span6">
+<h2>4. Evidence extraction</h2><div id="evidence"><p>Flagged records will appear here with the reason they were selected.</p></div>
+</section>
+<section class="card span6">
+<h2>5. Security recommendations</h2><div id="recommendations"><p>Recommendations will be generated after analysis.</p></div>
+</section>
+<section class="card span12">
+<h2>6. Contextual evaluation & report preview</h2>
+<div id="validation"><p>Validation checks will appear here.</p></div>
+<pre id="reportPreview">Your report preview will appear here after processing.</pre>
+</section>
+<section class="card span12">
+<h2>Algorithm used in this demo</h2>
+<p>Each record receives a transparent heuristic score from 0 to 100. The score is an explainable triage signal, not a trained classifier or a paper-reported metric.</p>
+<pre>score = 0
+if rate is unusually high:       +30
+if source packet count is high:  +15
+if source bytes are high:        +15
+if service-source count is high: +20
+if source TTL is very low:       +10
+if destination packets are 0
+   while source packets > 0:     +10
+cap score at 100
+
+Priority: HIGH >= 60 | MEDIUM >= 30 | LOW < 30</pre>
+<p class="muted">Thresholds are illustrative and should be calibrated and evaluated on labelled training/testing data before any research performance claim.</p>
+</section>
+</div>
+</main>
+<footer>Academic prototype · SOA ITER · Digital Forensics · Human expert verification required</footer>
+<script>
+let records=[], findings=[], filename="sample-data.csv";
+const sample=[
+{srcip:"192.168.1.10",dstip:"10.0.0.8",proto:"tcp",service:"http",dur:0.8,spkts:8,dpkts:7,sbytes:950,dbytes:1200,rate:18,sttl:64,dttl:64,ct_srv_src:2,label:0,attack_cat:"Normal"},
+{srcip:"172.16.0.5",dstip:"10.0.0.20",proto:"tcp",service:"-",dur:0.02,spkts:220,dpkts:1,sbytes:88000,dbytes:40,rate:9800,sttl:18,dttl:0,ct_srv_src:25,label:1,attack_cat:"DoS"},
+{srcip:"192.168.1.21",dstip:"10.0.0.3",proto:"udp",service:"dns",dur:0.4,spkts:5,dpkts:5,sbytes:450,dbytes:620,rate:12,sttl:64,dttl:64,ct_srv_src:1,label:0,attack_cat:"Normal"},
+{srcip:"10.1.2.9",dstip:"10.0.0.99",proto:"tcp",service:"-",dur:0.01,spkts:160,dpkts:0,sbytes:64000,dbytes:0,rate:12500,sttl:12,dttl:0,ct_srv_src:31,label:1,attack_cat:"Reconnaissance"},
+{srcip:"192.168.1.44",dstip:"10.0.0.6",proto:"tcp",service:"https",dur:1.7,spkts:12,dpkts:15,sbytes:2100,dbytes:3400,rate:16,sttl:64,dttl:64,ct_srv_src:3,label:0,attack_cat:"Normal"}
+];
+function num(v){let n=Number(v);return Number.isFinite(n)?n:0}
+function get(r,...keys){for(const k of keys){let x=r[k.toLowerCase()];if(x!==undefined&&x!=="")return x}return ""}
+function analyse(r,i){
+let score=0,why=[],rate=num(get(r,"rate")),sp=num(get(r,"spkts")),sb=num(get(r,"sbytes")),cnt=num(get(r,"ct_srv_src","ct_dst_src_ltm","ct_src_dport_ltm")),ttl=num(get(r,"sttl"));
+if(rate>1000){score+=30;why.push("very high flow rate")}
+if(sp>100){score+=15;why.push("high source packet count")}
+if(sb>50000){score+=15;why.push("high source byte volume")}
+if(cnt>20){score+=20;why.push("repeated service/source activity")}
+if(ttl>0&&ttl<20){score+=10;why.push("unusually low source TTL")}
+if(sp>0&&num(get(r,"dpkts"))===0){score+=10;why.push("no destination packets observed")}
+score=Math.min(score,100);
+let priority=score>=60?"HIGH":score>=30?"MEDIUM":"LOW";
+return {row:i+1,raw:r,score,priority,why};
+}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function render(){
+document.getElementById("total").textContent=records.length;
+document.getElementById("flagged").textContent=findings.filter(x=>x.score>=30).length;
+document.getElementById("highrisk").textContent=findings.filter(x=>x.priority==="HIGH").length;
+document.getElementById("rate").textContent=records.length?Math.round(findings.filter(x=>x.score>=30).length/records.length*100)+"%":"0%";
+let shown=findings.filter(x=>x.score>=30);
+document.getElementById("results").innerHTML=shown.length?shown.map(x=>`<tr><td>${x.row}</td><td>${esc(get(x.raw,"proto")||"—")}</td><td>${esc(get(x.raw,"service")||"—")}</td><td>${x.score}/100</td><td class="${x.priority.toLowerCase()}">${x.priority}</td><td>${esc(x.why.join(", "))}</td></tr>`).join(""):`<tr><td colspan="6">No records crossed the demonstration review threshold.</td></tr>`;
+document.getElementById("evidence").innerHTML=shown.length?shown.map(x=>`<p><b>Row ${x.row} · ${x.priority} · ${x.score}/100</b><br>${esc(x.why.join("; "))}<br><span class="muted">Source: uploaded CSV row ${x.row+1} (header is row 1)</span></p>`).join(""):"<p>No records selected for evidence review.</p>";
+let recs=[];
+if(shown.some(x=>x.why.includes("very high flow rate")))recs.push("Review rate spikes and investigate possible flooding or automated traffic.");
+if(shown.some(x=>x.why.includes("repeated service/source activity")))recs.push("Review repeated source-to-service activity and consider rate limiting or access controls.");
+if(shown.some(x=>x.why.includes("unusually low source TTL")))recs.push("Inspect low-TTL flows and validate packet paths using network logs.");
+if(shown.some(x=>x.why.includes("no destination packets observed")))recs.push("Check failed or one-way connections and correlate with firewall and endpoint logs.");
+if(!recs.length)recs.push("No strong heuristic indicator found. Continue routine monitoring and correlate with other logs.");
+document.getElementById("recommendations").innerHTML=recs.map(x=>`<p>• ${esc(x)}</p>`).join("");
+let supported=shown.filter(x=>x.why.length>0).length;
+document.getElementById("validation").innerHTML=`<p><b>Evidence support check:</b> ${supported} of ${shown.length} flagged records have at least one recorded indicator.</p><p><b>Limitations:</b> Heuristic thresholds can produce false positives/negatives. Validate against dataset labels and have an analyst review original packet/log evidence. A CSV label, if present, is not used to calculate the score.</p>`;
+document.getElementById("resultIntro").textContent=`Processed ${records.length} records. ${shown.length} records crossed the review threshold (score ≥ 30).`;
+let report=`AGILE PROACTIVE CYBERCRIME EVIDENCE ANALYSIS — DEMO REPORT\nFile: ${filename}\nGenerated: ${new Date().toLocaleString()}\n\nSUMMARY\nRecords processed: ${records.length}\nFlagged for review: ${shown.length}\nHigh priority: ${findings.filter(x=>x.priority==="HIGH").length}\n\nFLAGGED EVIDENCE\n${shown.map(x=>`Row ${x.row}: ${x.priority} (${x.score}/100)\nIndicators: ${x.why.join(", ")}\nProtocol: ${get(x.raw,"proto")||"N/A"} | Service: ${get(x.raw,"service")||"N/A"}\n`).join("\n")||"No flagged records."}\n\nRECOMMENDATIONS\n${recs.map((x,i)=>(i+1)+". "+x).join("\n")}\n\nMETHOD\nTransparent heuristic scoring: high rate +30; source packets >100 +15; source bytes >50000 +15; repeated service/source count >20 +20; source TTL <20 +10; source packets with zero destination packets +10. Score capped at 100.\n\nIMPORTANT LIMITATION\nThis is a student-built rule-based demonstration. It does not execute T5, BLOOM or GPT-Neo and does not reproduce the original paper's reported accuracy. Findings are triage indicators only and require expert verification.`;
+document.getElementById("reportPreview").textContent=report;
+document.getElementById("reportBtn").disabled=false;
+}
+function loadSample(){records=sample.map(x=>({...x}));filename="sample-data.csv";document.getElementById("fileInfo").textContent="Loaded 5 built-in illustrative records. These are synthetic demo rows, not official UNSW-NB15 observations.";findings=[];document.getElementById("runBtn").disabled=false;document.getElementById("reportBtn").disabled=true;document.getElementById("results").innerHTML='<tr><td colspan="6">Ready. Click Run forensic analysis.</td></tr>';renderStatsOnly()}
+function renderStatsOnly(){["total","flagged","highrisk"].forEach(x=>document.getElementById(x).textContent="0");document.getElementById("rate").textContent="0%"}
+function runAnalysis(){findings=records.map((r,i)=>analyse(r,i));render()}
+function resetApp(){records=[];findings=[];filename="";document.getElementById("csvFile").value="";document.getElementById("fileInfo").textContent="No file loaded.";document.getElementById("runBtn").disabled=true;document.getElementById("reportBtn").disabled=true;document.getElementById("results").innerHTML='<tr><td colspan="6">No analysis yet.</td></tr>';document.getElementById("evidence").innerHTML="<p>Flagged records will appear here with the reason they were selected.</p>";document.getElementById("recommendations").innerHTML="<p>Recommendations will be generated after analysis.</p>";document.getElementById("validation").innerHTML="<p>Validation checks will appear here.</p>";document.getElementById("reportPreview").textContent="Your report preview will appear here after processing.";renderStatsOnly()}
+function parseCSV(text){let rows=[],row=[],v="",q=false;for(let i=0;i<text.length;i++){let c=text[i];if(c==='"'){if(q&&text[i+1]==='"'){v+='"';i++}else q=!q}else if(c===','&&!q){row.push(v);v=""}else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&text[i+1]==='\n')i++;row.push(v);if(row.some(x=>x.trim()!==""))rows.push(row);row=[];v=""}else v+=c}row.push(v);if(row.some(x=>x.trim()!==""))rows.push(row);let headers=rows.shift().map(x=>x.trim().toLowerCase());return rows.map(a=>Object.fromEntries(headers.map((h,i)=>[h,(a[i]||"").trim()])))}
+document.getElementById("csvFile").addEventListener("change",async e=>{let f=e.target.files[0];if(!f)return;try{let txt=await f.text();records=parseCSV(txt);filename=f.name;findings=[];document.getElementById("fileInfo").textContent=`Loaded ${records.length} records from ${f.name}.`;document.getElementById("runBtn").disabled=!records.length;document.getElementById("reportBtn").disabled=true;document.getElementById("results").innerHTML='<tr><td colspan="6">Ready. Click Run forensic analysis.</td></tr>';renderStatsOnly()}catch(err){alert("Could not read this CSV. Please check the file format.")}});
+function downloadReport(){let txt=document.getElementById("reportPreview").textContent;let a=document.createElement("a"),blob=new Blob([txt],{type:"text/plain"});a.href=URL.createObjectURL(blob);a.download="forensic-analysis-report.txt";a.click();URL.revokeObjectURL(a.href)}
+</script>
+</body></html>
