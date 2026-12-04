@@ -226,6 +226,12 @@ The system is intended for academic demonstration and research purposes.
 
 **Project Type:** Academic Research and Software Prototype
 
+## 🚀 Live Project Demo
+
+**[Click Here to Open the Live Website](https://smrutiranjanbehera08.github.io/Agile-Cybercrime-Forensics/)**
+
+Explore the working Cybercrime Forensics prototype.
+
 ---
 
 *For educational and research purposes only.*
