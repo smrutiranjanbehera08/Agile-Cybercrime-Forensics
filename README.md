@@ -42,7 +42,7 @@ The proposed prototype follows a sequential forensic analysis workflow consistin
 
 ### Architecture Diagram
 
-![System Architecture Diagram](system_architecture_diagram.png)
+![System Architecture Diagram](./system_architecture_diagram.png)
 
 ### Explanation of Architecture
 
